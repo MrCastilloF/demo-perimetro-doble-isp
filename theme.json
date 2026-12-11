@@ -1,0 +1,720 @@
+{
+  "meta": {
+    "titulo": "Control total del tráfico",
+    "categoria": "Sede principal · Redes y ciberseguridad",
+    "subtitulo": "Doble ISP con SD-WAN sobre un FortiGate 90G: el tráfico elige la mejor ruta sin perder el control ni la visibilidad. Un recorrido en cinco etapas por el perímetro de la sede principal.",
+    "rotuloVista": "Vista de conjunto",
+    "aviso": "Montaje ilustrativo · sin logos de fabricante · especificaciones de la hoja de datos FortiGate 90G y del anexo técnico del cliente (dic. 2026)"
+  },
+  "suelo": {
+    "color": "#f4efe4",
+    "margen": 1
+  },
+  "camara": {
+    "fov": 38,
+    "theta": 0.5,
+    "phi": 0.7
+  },
+  "escalaEquipos": 1.3,
+  "zonas": [
+    {
+      "id": "segmentos",
+      "nombre": "LAN",
+      "x0": -9.6,
+      "z0": -3.5,
+      "x1": -7.8,
+      "z1": 3.4,
+      "color": "#0f5c4f",
+      "opacidad": 0.07
+    },
+    {
+      "id": "perimetro",
+      "nombre": "Perímetro",
+      "x0": -4.2,
+      "z0": -1.8,
+      "x1": 0.4,
+      "z1": 1.8,
+      "color": "#df6335",
+      "opacidad": 0.08
+    },
+    {
+      "id": "wan",
+      "nombre": "WAN",
+      "x0": 0.6,
+      "z0": -3.2,
+      "x1": 3.2,
+      "z1": 3.2,
+      "color": "#37627f",
+      "opacidad": 0.075
+    },
+    {
+      "id": "internet",
+      "nombre": "Internet",
+      "x0": 3.9,
+      "z0": -1.7,
+      "x1": 6.4,
+      "z1": 1.7,
+      "color": "#37627f",
+      "opacidad": 0.05
+    }
+  ],
+  "dispositivos": [
+    {
+      "id": "usuarios",
+      "tipo": "usuario",
+      "nombre": "Usuarios",
+      "etiqueta": "Usuarios · VLAN 10",
+      "x": -8.7,
+      "z": -2.6,
+      "rot": 0.55,
+      "color": "#4a5a52",
+      "rol": "Puestos de trabajo de la sede. Su tráfico es la razón de ser del perímetro.",
+      "ficha": {
+        "Segmento": "VLAN 10",
+        "Servicio": "Navegación, correo y ofimática",
+        "Estado del dato": "Cantidad no suministrada por el cliente"
+      },
+      "escala": 0.9
+    },
+    {
+      "id": "servidores",
+      "tipo": "servidor",
+      "nombre": "Servidores",
+      "etiqueta": "Servidores · VLAN 20",
+      "x": -8.7,
+      "z": -0.9,
+      "color": "#3a4742",
+      "rol": "Aplicaciones internas: no se exponen a Internet y solo reciben tráfico inspeccionado.",
+      "ficha": {
+        "Segmento": "VLAN 20",
+        "Ubicación": "Red interna",
+        "Estado del dato": "Inventario no suministrado por el cliente"
+      }
+    },
+    {
+      "id": "wifi",
+      "tipo": "ap",
+      "nombre": "Wi-Fi / APs",
+      "etiqueta": "Wi-Fi · VLAN 30",
+      "x": -8.7,
+      "z": 0.8,
+      "color": "#3f5a6b",
+      "rol": "SSID corporativo para equipos móviles, separado del segmento de invitados.",
+      "ficha": {
+        "Segmento": "VLAN 30",
+        "SSID": "Corporativo",
+        "Estado del dato": "Modelo de AP no confirmado"
+      },
+      "escala": 0.9
+    },
+    {
+      "id": "invitados",
+      "tipo": "endpoint",
+      "nombre": "Invitados / IoT",
+      "etiqueta": "Invitados / IoT · VLAN 40",
+      "x": -8.7,
+      "z": 2.5,
+      "rot": -0.45,
+      "color": "#8a6a3c",
+      "rol": "Dispositivos ajenos a la operación. El hallazgo del anexo: comparten LAN con usuarios y servidores.",
+      "ficha": {
+        "Segmento": "VLAN 40 (propuesta)",
+        "Riesgo": "Aislamiento no implementado",
+        "Acción": "Políticas de aislamiento hacia VLAN 10 y 20"
+      },
+      "escala": 0.9
+    },
+    {
+      "id": "switch",
+      "tipo": "switch",
+      "nombre": "Switch LAN L2/L3",
+      "etiqueta": "Switch LAN L2/L3",
+      "x": -5.7,
+      "z": 0,
+      "color": "#3c4a45",
+      "rol": "Núcleo de acceso: recibe los cuatro segmentos y entrega un solo troncal al firewall.",
+      "ficha": {
+        "Capa": "L2 / L3",
+        "VLAN": "10 · 20 · 30 · 40",
+        "Estado del dato": "Marca y modelo no confirmados"
+      }
+    },
+    {
+      "id": "fw",
+      "tipo": "firewall",
+      "nombre": "FortiGate 90G",
+      "etiqueta": "FortiGate 90G",
+      "marca": "FORTIGATE 90G",
+      "x": -1.9,
+      "z": 0,
+      "despiece": true,
+      "color": "#0f5c4f",
+      "rol": "El perímetro completo: zona SD-WAN, política, inspección y registro en un solo equipo.",
+      "ficha": {
+        "Plataforma": "FortiGate 90G (FG-90G)",
+        "Interfaces LAN": "8 × GE RJ45",
+        "Interfaces WAN": "2 × 10GE RJ45 / SFP+ compartidos",
+        "Licencia": "Enterprise Protection a 3 años",
+        "Alta disponibilidad": "No incluida en el alcance"
+      }
+    },
+    {
+      "id": "isp1",
+      "tipo": "router",
+      "nombre": "ISP 1",
+      "etiqueta": "ISP 1 · WAN1",
+      "x": 2,
+      "z": -2,
+      "color": "#df6335",
+      "rol": "Enlace principal. Su gateway entra por WAN1 y es miembro de la zona SD-WAN.",
+      "ficha": {
+        "Puerto": "WAN1",
+        "Papel": "Enlace principal",
+        "Estado del dato": "Ancho de banda no suministrado"
+      }
+    },
+    {
+      "id": "isp2",
+      "tipo": "router",
+      "nombre": "ISP 2",
+      "etiqueta": "ISP 2 · WAN2",
+      "x": 2,
+      "z": 1.7,
+      "color": "#7d8471",
+      "rol": "Enlace de respaldo de otro proveedor: la ruta alternativa cuando WAN1 deja de cumplir el SLA.",
+      "ficha": {
+        "Puerto": "WAN2",
+        "Papel": "Enlace de respaldo",
+        "Estado del dato": "Ancho de banda no suministrado"
+      }
+    },
+    {
+      "id": "fortiguard",
+      "tipo": "nube",
+      "nombre": "FortiGuard",
+      "etiqueta": "FortiGuard Labs",
+      "x": 1.2,
+      "z": -4,
+      "color": "#6b5b8e",
+      "rol": "Firmas, categorías y veredictos que alimentan los motores del firewall.",
+      "ficha": {
+        "Aporta": "IPS · antivirus y sandbox · URL/DNS",
+        "Bundle": "Enterprise Protection",
+        "Consumo": "Licencia por suscripción"
+      },
+      "escala": 0.95
+    },
+    {
+      "id": "internet",
+      "tipo": "internet",
+      "nombre": "Internet",
+      "etiqueta": "Internet",
+      "x": 4.9,
+      "z": 0,
+      "color": "#37627f",
+      "rol": "Destino del tráfico de salida. Dos caminos distintos para llegar al mismo sitio.",
+      "ficha": {
+        "Rol": "Red pública",
+        "Rutas": "WAN1 y WAN2",
+        "Servicios publicados": "No informados por el cliente"
+      },
+      "escala": 0.95
+    }
+  ],
+  "enlaces": [
+    {
+      "id": "u-switch",
+      "de": "usuarios",
+      "a": "switch",
+      "color": "#2f7f6d",
+      "grosor": 0.017,
+      "particulas": 3,
+      "arco": 0.22
+    },
+    {
+      "id": "srv-switch",
+      "de": "servidores",
+      "a": "switch",
+      "color": "#2f7f6d",
+      "grosor": 0.017,
+      "particulas": 3,
+      "arco": 0.22
+    },
+    {
+      "id": "wifi-switch",
+      "de": "wifi",
+      "a": "switch",
+      "color": "#2f7f6d",
+      "grosor": 0.017,
+      "particulas": 3,
+      "arco": 0.22
+    },
+    {
+      "id": "iot-switch",
+      "de": "invitados",
+      "a": "switch",
+      "color": "#b9863f",
+      "grosor": 0.017,
+      "particulas": 3,
+      "arco": 0.22
+    },
+    {
+      "id": "lan-fw",
+      "de": "switch",
+      "a": "fw",
+      "color": "#0f5c4f",
+      "grosor": 0.03,
+      "particulas": 5,
+      "arco": 0.5
+    },
+    {
+      "id": "wan1",
+      "de": "fw",
+      "a": "isp1",
+      "color": "#df6335",
+      "grosor": 0.03,
+      "particulas": 5,
+      "arco": 0.85
+    },
+    {
+      "id": "wan2",
+      "de": "fw",
+      "a": "isp2",
+      "color": "#8f9583",
+      "grosor": 0.026,
+      "particulas": 2,
+      "velocidad": 0.09,
+      "arco": 0.7
+    },
+    {
+      "id": "inet1",
+      "de": "isp1",
+      "a": "internet",
+      "color": "#37627f",
+      "grosor": 0.024,
+      "particulas": 4,
+      "arco": 0.75
+    },
+    {
+      "id": "inet2",
+      "de": "isp2",
+      "a": "internet",
+      "color": "#37627f",
+      "grosor": 0.02,
+      "particulas": 2,
+      "velocidad": 0.09,
+      "arco": 0.62
+    },
+    {
+      "id": "fortiguard",
+      "de": "fw",
+      "a": "fortiguard",
+      "color": "#6b5b8e",
+      "grosor": 0.019,
+      "particulas": 3,
+      "velocidad": 0.11,
+      "arco": 1.4
+    }
+  ],
+  "etiquetas": [
+    {
+      "id": "wan",
+      "texto": "2 WAN · 10GE",
+      "dispositivo": "fw",
+      "ancla": "panel",
+      "punto": [
+        0.9,
+        0.12,
+        0.1
+      ],
+      "etapas": [
+        1
+      ]
+    },
+    {
+      "id": "asic",
+      "texto": "Reenvío acelerado",
+      "dispositivo": "fw",
+      "ancla": "np7",
+      "punto": [
+        0,
+        0.34,
+        0.08
+      ],
+      "etapas": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "cpu",
+      "texto": "CPU de control",
+      "dispositivo": "fw",
+      "ancla": "cpu",
+      "punto": [
+        0,
+        0.28,
+        0.1
+      ],
+      "etapas": [
+        1,
+        2
+      ]
+    }
+  ],
+  "etapas": [
+    {
+      "id": "contexto",
+      "icono": "entrada",
+      "titulo": "Dos enlaces, una salida",
+      "caption": "La sede sale por dos proveedores distintos y el FortiGate los trata como una sola zona SD-WAN.",
+      "enfoque": [
+        "usuarios",
+        "servidores",
+        "wifi",
+        "invitados",
+        "switch",
+        "fw",
+        "isp1",
+        "isp2",
+        "internet",
+        "fortiguard"
+      ],
+      "flujos": [
+        "u-switch",
+        "srv-switch",
+        "wifi-switch",
+        "iot-switch",
+        "lan-fw",
+        "wan1",
+        "wan2"
+      ],
+      "despiece": 0,
+      "xray": false,
+      "duracion": 9,
+      "camara": {
+        "theta": 0.48,
+        "phi": 0.95
+      },
+      "inspector": {
+        "titulo": "Dos proveedores, un solo perímetro",
+        "texto": "La LAN se segmenta en cuatro VLAN y llega al FortiGate por un switch L2/L3. Hacia fuera, WAN1 y WAN2 pertenecen a la misma zona SD-WAN: la política se escribe una vez y el equipo decide por dónde sale cada sesión.",
+        "puntos": [
+          "Cada proveedor trae su gateway en un puerto WAN distinto del equipo.",
+          "Invitados e IoT comparten la LAN interna con usuarios y servidores: el hallazgo del anexo.",
+          "El alcance no incluye alta disponibilidad: un solo equipo, declarado como punto único de fallo."
+        ],
+        "senal": [
+          0.24,
+          0.3,
+          0.28,
+          0.36,
+          0.33,
+          0.42,
+          0.4,
+          0.46
+        ],
+        "senalEtiqueta": "Sesiones concurrentes en el perímetro",
+        "senalCifra": "3 M"
+      },
+      "metricas": {
+        "principal": {
+          "valor": "2",
+          "unidad": "enlaces WAN",
+          "etiqueta": "Una sola zona SD-WAN con WAN1 y WAN2"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Switch LAN",
+            "valor": "L2/L3"
+          },
+          {
+            "etiqueta": "Segmentos",
+            "valor": "4 VLAN"
+          },
+          {
+            "etiqueta": "Alta disponibilidad",
+            "valor": "no incluida"
+          }
+        ]
+      },
+      "rotuloVista": "Vista de conjunto"
+    },
+    {
+      "id": "dentro",
+      "icono": "despiece",
+      "titulo": "Dentro del 90G",
+      "caption": "La carcasa se abre: puertos WAN de 10 G, ocho puertos LAN, reenvío acelerado, CPU y alimentación.",
+      "enfoque": [
+        "fw"
+      ],
+      "flujos": [
+        "wan1",
+        "lan-fw"
+      ],
+      "despiece": 1,
+      "xray": false,
+      "bus": false,
+      "duracion": 10,
+      "camara": {
+        "theta": 0.62,
+        "phi": 0.86
+      },
+      "inspector": {
+        "titulo": "El equipo que se está cotizando",
+        "texto": "El FortiGate 90G es un firewall de escritorio: dos puertos WAN de 10 G compartidos RJ45/SFP+, ocho puertos LAN GE y una capacidad declarada de 4,5 Gbps de IPS y 2,5 Gbps de NGFW. La inspección ocurre dentro del chasis, sin módulos externos.",
+        "puntos": [
+          "Los dos puertos WAN son el punto de entrada de ISP 1 e ISP 2.",
+          "El reenvío se acelera en hardware; la CPU queda para las decisiones que lo exigen.",
+          "La hoja de datos fija los límites: 3 millones de sesiones y 124.000 nuevas por segundo."
+        ],
+        "senal": [
+          0.3,
+          0.42,
+          0.38,
+          0.5,
+          0.46,
+          0.54,
+          0.58,
+          0.62
+        ],
+        "senalEtiqueta": "Nuevas sesiones por segundo",
+        "senalCifra": "124.000"
+      },
+      "metricas": {
+        "principal": {
+          "valor": "4,5",
+          "unidad": "Gbps",
+          "etiqueta": "Throughput de IPS · tráfico empresarial"
+        },
+        "detalle": [
+          {
+            "etiqueta": "NGFW",
+            "valor": "2,5 Gbps"
+          },
+          {
+            "etiqueta": "Protección de amenazas",
+            "valor": "2,2 Gbps"
+          },
+          {
+            "etiqueta": "Sesiones TCP",
+            "valor": "3 millones"
+          }
+        ]
+      },
+      "rotuloVista": "Interior del perímetro"
+    },
+    {
+      "id": "ruta",
+      "icono": "enlace",
+      "titulo": "La ruta se elige sola",
+      "caption": "Un Performance SLA mide cada enlace; la regla manda la sesión por el que cumple.",
+      "enfoque": [
+        "fw",
+        "isp1",
+        "isp2",
+        "internet",
+        "fortiguard"
+      ],
+      "flujos": [
+        "lan-fw",
+        "wan1",
+        "inet1"
+      ],
+      "despiece": 0.32,
+      "xray": false,
+      "bus": true,
+      "duracion": 10,
+      "camara": {
+        "theta": 0.46,
+        "phi": 0.82
+      },
+      "inspector": {
+        "titulo": "La mejor ruta, sesión por sesión",
+        "texto": "Una zona SD-WAN agrupa WAN1 y WAN2. El Performance SLA sondea cada enlace y mide latencia, jitter y pérdida; las reglas SD-WAN priorizan o reparten por aplicación. En failover todo sale por WAN1 y WAN2 espera: cuando WAN1 deja de cumplir, las sesiones nuevas toman la ruta alternativa.",
+        "puntos": [
+          "El reparto es por sesión, no por paquete: una sesión en curso no cambia de enlace.",
+          "Weight/volume o spillover sirven cuando los dos enlaces son comparables.",
+          "VoIP y aplicaciones críticas pueden ir por regla al enlace que cumple el SLA."
+        ],
+        "senal": [
+          0.5,
+          0.62,
+          0.58,
+          0.66,
+          0.6,
+          0.7,
+          0.66,
+          0.74
+        ],
+        "senalEtiqueta": "Salud del enlace según el SLA",
+        "senalCifra": "cumplido"
+      },
+      "metricas": {
+        "principal": {
+          "valor": "WAN1",
+          "unidad": "enlace activo",
+          "etiqueta": "Reparto failover 100/0 con WAN2 en reserva"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Modo de reparto",
+            "valor": "failover"
+          },
+          {
+            "etiqueta": "Sondeo",
+            "valor": "Performance SLA"
+          },
+          {
+            "etiqueta": "Criterios",
+            "valor": "latencia · jitter · pérdida"
+          }
+        ]
+      },
+      "rotuloVista": "Selección de enlace"
+    },
+    {
+      "id": "control",
+      "icono": "inspeccion",
+      "titulo": "Sale inspeccionado, no solo enrutado",
+      "caption": "Antes de salir, la sesión pasa por IPS, antivirus, aplicación, URL/DNS y DLP en la misma pasada.",
+      "enfoque": [
+        "fw",
+        "isp1",
+        "internet",
+        "fortiguard"
+      ],
+      "flujos": [
+        "lan-fw",
+        "wan1",
+        "inet1",
+        "fortiguard"
+      ],
+      "despiece": 0.5,
+      "xray": false,
+      "bus": true,
+      "duracion": 10,
+      "camara": {
+        "theta": 0.5,
+        "phi": 0.82
+      },
+      "inspector": {
+        "titulo": "Un solo tránsito, varios controles",
+        "texto": "El tráfico permitido no abandona el equipo sin pasar por los motores de seguridad. FortiGuard aporta firmas, categorías y veredictos; la inspección SSL alcanza el tráfico cifrado. El control no se reparte entre dispositivos: se resuelve en la misma sesión.",
+        "puntos": [
+          "La sesión se evalúa una vez; cada motor añade su veredicto sin repetir el camino.",
+          "Lo que coincide con una firma se corta y queda en el registro.",
+          "DLP, malware con IA e IoT Security solo llegan con Enterprise Protection; UTP no los incluye."
+        ],
+        "senal": [
+          0.58,
+          0.66,
+          0.62,
+          0.72,
+          0.68,
+          0.76,
+          0.72,
+          0.8
+        ],
+        "senalEtiqueta": "Veredictos de FortiGuard",
+        "senalCifra": "en línea"
+      },
+      "metricas": {
+        "principal": {
+          "valor": "1",
+          "unidad": "pasada",
+          "etiqueta": "IPS, antivirus, aplicación, URL/DNS y DLP en la misma sesión"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Inspección SSL",
+            "valor": "2,6 Gbps"
+          },
+          {
+            "etiqueta": "Políticas soportadas",
+            "valor": "5.000"
+          },
+          {
+            "etiqueta": "Bundle",
+            "valor": "Enterprise Protection"
+          }
+        ]
+      },
+      "rotuloVista": "Inspección y control"
+    },
+    {
+      "id": "cierre",
+      "icono": "registro",
+      "titulo": "Lo visible y lo que queda fuera",
+      "caption": "Cuatro segmentos con política propia; invitados e IoT por aislar y un solo equipo como punto de fallo declarado.",
+      "enfoque": [
+        "fw",
+        "switch",
+        "invitados",
+        "usuarios",
+        "servidores",
+        "wifi",
+        "isp1",
+        "isp2",
+        "internet",
+        "fortiguard"
+      ],
+      "flujos": [
+        "iot-switch",
+        "lan-fw",
+        "wan1"
+      ],
+      "despiece": 0,
+      "xray": false,
+      "bus": false,
+      "duracion": 9,
+      "camara": {
+        "theta": 0.44,
+        "phi": 0.93
+      },
+      "inspector": {
+        "titulo": "Lo que el diseño deja visible",
+        "texto": "El diseño deja cuatro segmentos con política propia y visibilidad de dispositivos IoT con Security Rating. También deja dos límites explícitos: invitados e IoT comparten LAN en el escenario relevado y deben aislarse en la VLAN 40; y un solo FortiGate no sobrevive a su propia falla.",
+        "puntos": [
+          "VLAN 10 usuarios, 20 servidores, 30 Wi-Fi, 40 invitados/IoT: propuesta sujeta a validación.",
+          "La alta disponibilidad exige un segundo FortiGate y su clúster; no está en el alcance.",
+          "Publicar servicios exigiría IP pública, DNS y VIP por cada proveedor."
+        ],
+        "senal": [
+          0.72,
+          0.68,
+          0.76,
+          0.7,
+          0.78,
+          0.74,
+          0.8,
+          0.76
+        ],
+        "senalEtiqueta": "Cobertura de los segmentos",
+        "senalCifra": "VLAN 10–40"
+      },
+      "metricas": {
+        "principal": {
+          "valor": "4",
+          "unidad": "VLAN",
+          "etiqueta": "Segmentación propuesta, sujeta a validación"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Invitados / IoT",
+            "valor": "VLAN 40"
+          },
+          {
+            "etiqueta": "Equipo",
+            "valor": "único"
+          },
+          {
+            "etiqueta": "Alta disponibilidad",
+            "valor": "fuera de alcance"
+          }
+        ]
+      },
+      "rotuloVista": "Cierre y alcance"
+    }
+  ]
+}
