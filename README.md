@@ -1,11 +1,19 @@
 # Control total del tráfico — explicador 3D
 
+[![▶ Abrir la demo](https://img.shields.io/static/v1?label=%E2%96%B6%20Abrir%20la%20demo&message=Control%20total%20del%20tr%C3%A1fico&color=df6335&style=for-the-badge&logo=googlechrome&logoColor=white)](https://mrcastillof.github.io/demo-perimetro-doble-isp/)
+
 Explainer interactivo de preventa para la **sede principal de un cliente corporativo** (identidad reservada): **doble ISP con SD-WAN sobre un FortiGate 90G**, segmentación en VLAN y control del tráfico en una sola pasada.
 Cinco etapas, escena Three.js autocontenida, sin backend, sin narración y sin modelos externos.
 
 > Mensaje que sostiene la demo: **el tráfico elige la mejor ruta sin perder el control ni la visibilidad.**
 
-## Cómo verlo
+## Abrir la demo
+
+No hay botón «ejecutar» en GitHub para un sitio estático: se abre con el enlace de GitHub Pages que publica este repositorio.
+
+- **En línea:** https://mrcastillof.github.io/demo-perimetro-doble-isp/
+- **Modo grabación** (sin pistas ni pie, recorrido en pausa): https://mrcastillof.github.io/demo-perimetro-doble-isp/?grabar=1
+- **En GitHub:** pestaña *Environments* → `github-pages` → botón *View deployment* apunta a esa misma URL.
 
 ```powershell
 cd <carpeta-del-proyecto>            # esta carpeta: demo-perimetro-doble-isp
