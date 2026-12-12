@@ -30,6 +30,10 @@
     </div>
 
     <div class="cabecera-acciones">
+      <button class="boton fantasma" type="button" data-abrir-licenciamiento aria-haspopup="dialog" aria-controls="licenciamiento" title="Ver el licenciamiento por vigencia">
+        <svg class="icono" aria-hidden="true"><use href="#i-controles"></use></svg>
+        <span>Licenciamiento</span>
+      </button>
       <button class="boton fantasma" type="button" data-control="reiniciar" title="Volver a la vista de conjunto (R)">
         <svg class="icono" aria-hidden="true"><use href="#i-reiniciar"></use></svg>
         <span>Restablecer vista</span>
@@ -201,6 +205,39 @@
     </div>
     <ol class="lista-etapas" id="lista-etapas"></ol>
   </section>
+
+  <dialog class="lic-dialogo" id="licenciamiento" aria-labelledby="lic-titulo">
+    <div class="lic-caja">
+      <header class="lic-cabeza">
+        <div>
+          <p class="lic-eyebrow">Lista de materiales</p>
+          <h2 id="lic-titulo">Licenciamiento por vigencia</h2>
+        </div>
+        <button class="icono-boton" type="button" data-cerrar-licenciamiento aria-label="Cerrar el panel de licenciamiento" title="Cerrar (Esc)">
+          <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+
+      <p class="lic-lead" id="lic-lead"></p>
+
+      <div class="lic-selector" id="lic-selector" role="group" aria-label="Vigencia del licenciamiento">
+        <p class="lic-rotulo" id="lic-rotulo">Vigencia</p>
+      </div>
+
+      <p class="lic-nota" id="lic-nota" aria-live="polite"></p>
+
+      <div class="lic-tabla-wrap">
+        <table class="lic-tabla" id="lic-tabla">
+          <thead>
+            <tr><th class="c-num">#</th><th>Equipo</th><th>SKU</th><th>Descripción</th><th class="c-cant">Cant.</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <p class="lic-pie" id="lic-pie">Sin precios ni condiciones comerciales: la tabla describe el alcance, no la oferta económica.</p>
+    </div>
+  </dialog>
 
   <footer class="pie">
     <span><i aria-hidden="true"></i>Escenario de preventa · sede principal</span>

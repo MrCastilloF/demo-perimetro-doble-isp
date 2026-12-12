@@ -9,6 +9,7 @@
 // -----------------------------------------------------------------------------
 import { Escena } from "./escena.js";
 import { Interfaz } from "./interfaz.js";
+import { Licenciamiento } from "./licenciamiento.js";
 
 performance.mark("explicador:inicio");
 
@@ -37,6 +38,7 @@ class Aplicacion {
       alVolverEtapa: () => { this.escena.seleccionar(null); },
     });
     this.interfaz.montar();
+    this.licenciamiento = new Licenciamiento({ tema });
 
     this.escena = new Escena({
       lienzo,

@@ -4,7 +4,8 @@
     "categoria": "Sede principal · Redes y ciberseguridad",
     "subtitulo": "Doble ISP con SD-WAN sobre un FortiGate 90G: el tráfico elige la mejor ruta sin perder el control ni la visibilidad. Un recorrido en cinco etapas por el perímetro de la sede principal.",
     "rotuloVista": "Vista de conjunto",
-    "aviso": "Montaje ilustrativo · sin logos de fabricante · especificaciones de la hoja de datos FortiGate 90G y del anexo técnico del cliente (dic. 2026)"
+    "aviso": "Montaje ilustrativo · sin logos de fabricante · especificaciones de la hoja de datos FortiGate 90G y del anexo técnico del cliente (dic. 2026)",
+    "version": "2.0"
   },
   "suelo": {
     "color": "#f4efe4",
@@ -716,5 +717,196 @@
       },
       "rotuloVista": "Cierre y alcance"
     }
-  ]
+  ],
+  "licenciamiento": {
+    "titulo": "Licenciamiento por vigencia",
+    "rotulo": "Vigencia",
+    "lead": "Cada hoja del BOM del proyecto con sus alternativas de compra. Elige la vigencia: cambian los SKU, no la topología.",
+    "pie": "Las líneas marcadas como alternativa no se suman entre sí. Sin precios ni condiciones comerciales.",
+    "escenarios": [
+      {
+        "id": "vigencia-12",
+        "nombre": "1 año",
+        "nota": "Vigencia corta del BOM vigente.",
+        "lineas": [
+          {
+            "equipo": "FortiGate 90G",
+            "sku": "FG-90G",
+            "desc": "NGFW de escritorio: 8 puertos GE RJ45 y 2 puertos WAN 10GE RJ45/SFP+ compartidos",
+            "cant": 1,
+            "tipo": "hardware"
+          },
+          {
+            "equipo": "Bundle FortiGate 90G + FortiCare + UTP",
+            "sku": "FG-90G-BDL-950-12",
+            "desc": "Equipo, FortiCare Premium y FortiGuard UTP por 12 meses",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Bundle FortiGate 90G + FortiCare + Enterprise",
+            "sku": "FG-90G-BDL-809-12",
+            "desc": "Equipo, FortiCare Premium y Enterprise Protection por 12 meses",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Licencia ATP",
+            "sku": "FC-10-0090G-928-02-12",
+            "desc": "Advanced Threat Protection por 12 meses: IPS, antimalware, control de aplicaciones y FortiCare Premium",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Licencia UTP",
+            "sku": "FC-10-0090G-950-02-12",
+            "desc": "Unified Threat Protection por 12 meses: ATP más filtrado URL/DNS/video, antispam, anti-botnet y C2",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Licencia Enterprise Protection",
+            "sku": "FC-10-0090G-809-02-12",
+            "desc": "Enterprise Protection por 12 meses: UTP más DLP, malware con IA, IoT Security, Security Rating y Shadow AI",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Servicios de implementación",
+            "sku": "No aplica",
+            "desc": "Levantamiento y diseño, registro y activación, instalación, SD-WAN de doble ISP, perfiles, migración, pruebas, documentación y transferencia; 63 h con soporte opcional y 53 h sin él",
+            "cant": 1,
+            "tipo": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "vigencia-36",
+        "nombre": "3 años",
+        "nota": "Vigencia recomendada por el documento técnico con Enterprise Protection.",
+        "lineas": [
+          {
+            "equipo": "FortiGate 90G",
+            "sku": "FG-90G",
+            "desc": "NGFW de escritorio: 8 puertos GE RJ45 y 2 puertos WAN 10GE RJ45/SFP+ compartidos",
+            "cant": 1,
+            "tipo": "hardware"
+          },
+          {
+            "equipo": "Bundle FortiGate 90G + FortiCare + UTP",
+            "sku": "FG-90G-BDL-950-36",
+            "desc": "Equipo, FortiCare Premium y FortiGuard UTP por 36 meses",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Bundle FortiGate 90G + FortiCare + Enterprise",
+            "sku": "FG-90G-BDL-809-36",
+            "desc": "Equipo, FortiCare Premium y Enterprise Protection por 36 meses",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Licencia ATP",
+            "sku": "FC-10-0090G-928-02-36",
+            "desc": "Advanced Threat Protection por 36 meses: IPS, antimalware, control de aplicaciones y FortiCare Premium",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Licencia UTP",
+            "sku": "FC-10-0090G-950-02-36",
+            "desc": "Unified Threat Protection por 36 meses: ATP más filtrado URL/DNS/video, antispam, anti-botnet y C2",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Licencia Enterprise Protection",
+            "sku": "FC-10-0090G-809-02-36",
+            "desc": "Enterprise Protection por 36 meses: UTP más DLP, malware con IA, IoT Security, Security Rating y Shadow AI",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Servicios de implementación",
+            "sku": "No aplica",
+            "desc": "Levantamiento y diseño, registro y activación, instalación, SD-WAN de doble ISP, perfiles, migración, pruebas, documentación y transferencia; 63 h con soporte opcional y 53 h sin él",
+            "cant": 1,
+            "tipo": "servicio"
+          }
+        ]
+      },
+      {
+        "id": "vigencia-60",
+        "nombre": "5 años",
+        "nota": "Vigencia larga del BOM vigente.",
+        "lineas": [
+          {
+            "equipo": "FortiGate 90G",
+            "sku": "FG-90G",
+            "desc": "NGFW de escritorio: 8 puertos GE RJ45 y 2 puertos WAN 10GE RJ45/SFP+ compartidos",
+            "cant": 1,
+            "tipo": "hardware"
+          },
+          {
+            "equipo": "Bundle FortiGate 90G + FortiCare + UTP",
+            "sku": "FG-90G-BDL-950-60",
+            "desc": "Equipo, FortiCare Premium y FortiGuard UTP por 60 meses",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Bundle FortiGate 90G + FortiCare + Enterprise",
+            "sku": "FG-90G-BDL-809-60",
+            "desc": "Equipo, FortiCare Premium y Enterprise Protection por 60 meses",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Licencia ATP",
+            "sku": "FC-10-0090G-928-02-60",
+            "desc": "Advanced Threat Protection por 60 meses: IPS, antimalware, control de aplicaciones y FortiCare Premium",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Licencia UTP",
+            "sku": "FC-10-0090G-950-02-60",
+            "desc": "Unified Threat Protection por 60 meses: ATP más filtrado URL/DNS/video, antispam, anti-botnet y C2",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Licencia Enterprise Protection",
+            "sku": "FC-10-0090G-809-02-60",
+            "desc": "Enterprise Protection por 60 meses: UTP más DLP, malware con IA, IoT Security, Security Rating y Shadow AI",
+            "cant": 1,
+            "tipo": "servicio",
+            "alternativa": true
+          },
+          {
+            "equipo": "Servicios de implementación",
+            "sku": "No aplica",
+            "desc": "Levantamiento y diseño, registro y activación, instalación, SD-WAN de doble ISP, perfiles, migración, pruebas, documentación y transferencia; 63 h con soporte opcional y 53 h sin él",
+            "cant": 1,
+            "tipo": "servicio"
+          }
+        ]
+      }
+    ]
+  }
 }

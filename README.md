@@ -27,6 +27,17 @@ node "$env:USERPROFILE\.dsh\skills\explicador-3d-preventa\scripts\serve.mjs" . -
 
 La narración se graba aparte: este proyecto no genera voz ni audio.
 
+## Licenciamiento por vigencia
+
+El botón **Licenciamiento** de la cabecera abre un panel con el BOM del proyecto por vigencia:
+
+- **1 año · 3 años · 5 años**, con los SKU de cada hoja (`-12`, `-36`, `-60`).
+- Siete líneas por vigencia: equipo FG-90G, bundle con UTP, bundle con Enterprise, licencia ATP, licencia UTP, licencia Enterprise y servicios de implementación.
+- Las cinco líneas de compra alternativa llevan la marca **alternativa** y no se suman: la nota del escenario cuenta solo lo que sí se suma (equipo y servicios).
+- Sin precios: equipo, SKU, descripción y cantidad.
+
+Los datos viven en `theme.json`, en el bloque `licenciamiento`; para añadir una vigencia se edita ese bloque y se regenera el sitio.
+
 ## Recorrido
 
 | # | Etapa | Qué resuelve |
