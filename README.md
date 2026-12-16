@@ -35,6 +35,7 @@ El botón **Licenciamiento** de la cabecera abre un panel con el BOM del proyect
 - Siete líneas por vigencia: equipo FG-90G, bundle con UTP, bundle con Enterprise, licencia ATP, licencia UTP, licencia Enterprise y servicios de implementación.
 - Las cinco líneas de compra alternativa llevan la marca **alternativa** y no se suman: la nota del escenario cuenta solo lo que sí se suma (equipo y servicios).
 - Sin precios: equipo, SKU, descripción y cantidad.
+- Debajo de la tabla, el panel incluye **Alcance Enterprise (detalle)** —servicio por servicio frente a ATP y UTP, con los exclusivos de Enterprise resaltados— y un **Resumen corporativo** de la sede (plataforma, conectividad, segmentación, licenciamiento, implementación y riesgos), también sin precios ni datos del cliente.
 
 Los datos viven en `theme.json`, en el bloque `licenciamiento`; para añadir una vigencia se edita ese bloque y se regenera el sitio.
 
@@ -77,11 +78,11 @@ Sin logos de fabricante. El chasis solo lleva texto plano (`FORTIGATE 90G`).
 ## Verificación
 
 ```powershell
-node "C:\Users\ecastillo\.dsh\skills\explicador-3d-preventa\scripts\site-check.mjs" . --out ..\_verificacion --widths 1440,768,390 --verbose
-node "C:\Users\ecastillo\.dsh\skills\explicador-3d-preventa\scripts\frame-capture.mjs" . --out ..\_capturas --tira
+node "$env:USERPROFILE\.dsh\skills\explicador-3d-preventa\scripts\site-check.mjs" . --out ..\_verificacion --widths 1440,768,390 --verbose
+node "$env:USERPROFILE\.dsh\skills\explicador-3d-preventa\scripts\frame-capture.mjs" . --out ..\_capturas --tira
 ```
 
-Resultado de la última pasada: **36/36 chequeos duros OK**, cero excepciones, cero `console.error`, cero peticiones fallidas, sin desbordamiento en 1440, 768 y 390 px, y ~59 fps con GPU Intel Iris Xe (≈17 ms/frame, 178 llamadas de dibujo, 29 k triángulos).
+Resultado de la última pasada: **42/42 chequeos duros OK** (incluye el panel de licenciamiento, su tabla de alcance Enterprise y el resumen corporativo), cero excepciones, cero `console.error`, cero peticiones fallidas, sin desbordamiento en 1440, 768 y 390 px, y ~60 fps con GPU Intel Iris Xe (≈17 ms/frame, 178 llamadas de dibujo, 29 k triángulos).
 
 ## Estructura
 

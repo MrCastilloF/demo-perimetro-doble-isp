@@ -5,7 +5,7 @@
     "subtitulo": "Doble ISP con SD-WAN sobre un FortiGate 90G: el tráfico elige la mejor ruta sin perder el control ni la visibilidad. Un recorrido en cinco etapas por el perímetro de la sede principal.",
     "rotuloVista": "Vista de conjunto",
     "aviso": "Montaje ilustrativo · sin logos de fabricante · especificaciones de la hoja de datos FortiGate 90G y del anexo técnico del cliente (dic. 2026)",
-    "version": "2.0"
+    "version": "2.1"
   },
   "suelo": {
     "color": "#f4efe4",
@@ -907,6 +907,119 @@
           }
         ]
       }
-    ]
+    ],
+    "alcanceEnterprise": {
+      "titulo": "Alcance Enterprise (detalle)",
+      "lead": "Enterprise Protection incluye la base ATP y todo lo que agrega UTP; además suma los servicios exclusivos marcados en la tabla.",
+      "nota": "La descripción del SKU de Enterprise incluye además FortiConverter; no figura como fila de esta tabla comparativa.",
+      "filas": [
+        {
+          "servicio": "FortiCare Premium (soporte 24×7)",
+          "atp": true,
+          "utp": true,
+          "enterprise": true
+        },
+        {
+          "servicio": "IPS",
+          "atp": true,
+          "utp": true,
+          "enterprise": true
+        },
+        {
+          "servicio": "Antivirus y sandbox en la nube",
+          "atp": true,
+          "utp": true,
+          "enterprise": true
+        },
+        {
+          "servicio": "Control de aplicaciones y CASB en línea",
+          "atp": true,
+          "utp": true,
+          "enterprise": true
+        },
+        {
+          "servicio": "Filtrado URL, DNS y video",
+          "atp": false,
+          "utp": true,
+          "enterprise": true
+        },
+        {
+          "servicio": "Anti-spam",
+          "atp": false,
+          "utp": true,
+          "enterprise": true
+        },
+        {
+          "servicio": "Anti-botnet y C2",
+          "atp": false,
+          "utp": true,
+          "enterprise": true
+        },
+        {
+          "servicio": "DLP",
+          "atp": false,
+          "utp": false,
+          "enterprise": true
+        },
+        {
+          "servicio": "Prevención de malware con IA en línea",
+          "atp": false,
+          "utp": false,
+          "enterprise": true
+        },
+        {
+          "servicio": "Detección de IoT y correlación de vulnerabilidades",
+          "atp": false,
+          "utp": false,
+          "enterprise": true
+        },
+        {
+          "servicio": "Security Rating (monitoreo de superficie de ataque)",
+          "atp": false,
+          "utp": false,
+          "enterprise": true
+        },
+        {
+          "servicio": "Gobierno de Shadow AI",
+          "atp": false,
+          "utp": false,
+          "enterprise": true
+        }
+      ]
+    },
+    "resumenCorporativo": {
+      "titulo": "Resumen corporativo",
+      "lead": "La sede en una página: plataforma, conectividad, segmentación, licenciamiento e implementación. Sin precios ni datos del cliente.",
+      "filas": [
+        {
+          "concepto": "Plataforma",
+          "detalle": "FortiGate 90G (FG-90G): 8 puertos GE RJ45 de LAN y 2 puertos WAN 10GE RJ45/SFP+ compartidos"
+        },
+        {
+          "concepto": "Conectividad",
+          "detalle": "Doble ISP en una sola zona SD-WAN: WAN1 principal y WAN2 de respaldo, con Performance SLA y reglas de selección de enlace"
+        },
+        {
+          "concepto": "Segmentación",
+          "detalle": "VLAN 10 usuarios · 20 servidores · 30 Wi-Fi · 40 invitados/IoT (propuesta sujeta a validación)"
+        },
+        {
+          "concepto": "Licenciamiento",
+          "detalle": "ATP, UTP o Enterprise Protection en 1, 3 o 5 años; recomendado Enterprise Protection a 3 años"
+        },
+        {
+          "concepto": "Implementación",
+          "detalle": "63 horas con la bolsa de soporte opcional y 53 sin ella: diseño, registro y activación, instalación, SD-WAN, perfiles de seguridad, migración, pruebas, documentación y transferencia"
+        },
+        {
+          "concepto": "Riesgos declarados",
+          "detalle": "R1 · Equipo único sin alta disponibilidad. R2 · Invitados e IoT en la misma LAN, por aislar en la VLAN 40"
+        },
+        {
+          "concepto": "Alcance de esta demo",
+          "detalle": "Sin precios, sin datos del cliente ni direcciones IP; lo no suministrado figura como «por confirmar»"
+        }
+      ]
+    }
   }
 }

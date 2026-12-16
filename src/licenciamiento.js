@@ -4,7 +4,9 @@
 // Lee `tema.licenciamiento` y pinta en el diálogo #licenciamiento:
 //   · un selector de vigencia (botones con aria-pressed),
 //   · la tabla de líneas de esa vigencia, con la marca «alternativa»,
-//   · una nota con líneas, unidades y alternativas del escenario activo.
+//   · una nota con líneas, unidades y alternativas del escenario activo,
+//   · si el tema los trae: la tabla «Alcance Enterprise (detalle)»
+//     (servicio × ATP/UTP/Enterprise) y el «Resumen corporativo».
 //
 // Si el tema no declara `licenciamiento`, el panel no se muestra y el módulo
 // no hace nada. Sin precios: solo equipo, SKU, descripción y cantidad.
@@ -33,6 +35,15 @@ export class Licenciamiento {
       cuerpo: this.dialogo.querySelector("#lic-tabla tbody"),
       cerrar: this.dialogo.querySelectorAll("[data-cerrar-licenciamiento]"),
       pie: this.dialogo.querySelector("#lic-pie"),
+      alcance: this.dialogo.querySelector("#lic-alcance"),
+      alcanceTitulo: this.dialogo.querySelector("#lic-alcance-titulo"),
+      alcanceLead: this.dialogo.querySelector("#lic-alcance-lead"),
+      alcanceCuerpo: this.dialogo.querySelector("#lic-alcance-tabla tbody"),
+      alcanceNota: this.dialogo.querySelector("#lic-alcance-nota"),
+      resumen: this.dialogo.querySelector("#lic-resumen"),
+      resumenTitulo: this.dialogo.querySelector("#lic-resumen-titulo"),
+      resumenLead: this.dialogo.querySelector("#lic-resumen-lead"),
+      resumenCuerpo: this.dialogo.querySelector("#lic-resumen-tabla tbody"),
     };
 
     if (this.el.titulo && this.datos.titulo) this.el.titulo.textContent = this.datos.titulo;
@@ -43,6 +54,8 @@ export class Licenciamiento {
     this._eventos();
     this._pintarSelector();
     this._pintar();
+    this._pintarAlcance();
+    this._pintarResumen();
   }
 
   _eventos() {
@@ -113,6 +126,61 @@ export class Licenciamiento {
       partes.push(`${unidades} ${unidades === 1 ? "unidad" : "unidades"}`);
       if (alternativas) partes.push(`${alternativas} ${alternativas === 1 ? "alternativa" : "alternativas"} que no se suman`);
       this.el.nota.textContent = `${esc.nombre || esc.id}: ${partes.join(" · ")}.${esc.nota ? " " + esc.nota : ""}`;
+    }
+  }
+
+  _celda(valor) {
+    const td = document.createElement("td");
+    td.className = `c-centro ${valor === true ? "lic-si" : "lic-no"}`;
+    td.textContent = valor === true ? "Sí" : "No";
+    return td;
+  }
+
+  _pintarAlcance() {
+    const datos = this.datos.alcanceEnterprise;
+    const filas = Array.isArray(datos?.filas) ? datos.filas : [];
+    if (!this.el.alcance || !this.el.alcanceCuerpo || !filas.length) return;
+
+    this.el.alcance.hidden = false;
+    if (this.el.alcanceTitulo && datos.titulo) this.el.alcanceTitulo.textContent = datos.titulo;
+    if (this.el.alcanceLead && datos.lead) this.el.alcanceLead.textContent = datos.lead;
+    if (this.el.alcanceNota && datos.nota) this.el.alcanceNota.textContent = datos.nota;
+
+    this.el.alcanceCuerpo.replaceChildren();
+    for (const fila of filas) {
+      const tr = document.createElement("tr");
+      if (fila.enterprise === true && fila.utp !== true) tr.className = "lic-destacada";
+      const primera = document.createElement("td");
+      primera.textContent = String(fila.servicio ?? "");
+      tr.appendChild(primera);
+      tr.appendChild(this._celda(fila.atp === true));
+      tr.appendChild(this._celda(fila.utp === true));
+      tr.appendChild(this._celda(fila.enterprise === true));
+      this.el.alcanceCuerpo.appendChild(tr);
+    }
+  }
+
+  _pintarResumen() {
+    const datos = this.datos.resumenCorporativo;
+    const filas = Array.isArray(datos?.filas) ? datos.filas : [];
+    if (!this.el.resumen || !this.el.resumenCuerpo || !filas.length) return;
+
+    this.el.resumen.hidden = false;
+    if (this.el.resumenTitulo && datos.titulo) this.el.resumenTitulo.textContent = datos.titulo;
+    if (this.el.resumenLead && datos.lead) this.el.resumenLead.textContent = datos.lead;
+
+    this.el.resumenCuerpo.replaceChildren();
+    for (const fila of filas) {
+      const tr = document.createElement("tr");
+      const concepto = document.createElement("td");
+      concepto.className = "lic-concepto";
+      concepto.textContent = String(fila.concepto ?? "");
+      const detalle = document.createElement("td");
+      detalle.className = "lic-desc";
+      detalle.textContent = String(fila.detalle ?? "");
+      tr.appendChild(concepto);
+      tr.appendChild(detalle);
+      this.el.resumenCuerpo.appendChild(tr);
     }
   }
 }
